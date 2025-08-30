@@ -1,0 +1,71 @@
+{% extends 'base.html' %} {% block content %}
+<div class="card shadow">
+  <div class="card-header bg-info text-white">
+    <h3 class="mb-0">Detail Mahasiswa</h3>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="text-center">
+          <i class="bi bi-person-circle" style="font-size: 8rem"></i>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <h2>{{ mahasiswa.nama }}</h2>
+        <p class="text-muted">NIM: {{ mahasiswa.npm }}</p>
+
+        <div class="table-responsive mt-3">
+          <table class="table table-hover">
+            <tbody>
+              <tr>
+                <th width="30%">Jurusan</th>
+                <td>{{ mahasiswa.jurusan }}</td>
+              </tr>
+              <tr>
+                <th>Jenis Kelamin</th>
+                <td>{{ mahasiswa.jenis_kelamin }}</td>
+              </tr>
+              <tr>
+                <th>Alamat</th>
+                <td>{{ mahasiswa.alamat if mahasiswa.alamat else '-' }}</td>
+              </tr>
+              <tr>
+                <th>Nomor Telepon</th>
+                <td>
+                  {{ mahasiswa.no_telepon if mahasiswa.no_telepon else '-' }}
+                </td>
+              </tr>
+              <tr>
+                <th>Email</th>
+                <td>{{ mahasiswa.email if mahasiswa.email else '-' }}</td>
+              </tr>
+              <tr>
+                <th>Terdaftar pada</th>
+                <td>
+                  {{ mahasiswa.tanggal_daftar.strftime('%d %B %Y, %H:%M') }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="{{ url_for('edit', id=mahasiswa.id) }}" class="btn btn-warning">
+        <i class="bi bi-pencil-fill"></i> Edit Data
+      </a>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Kembali
+      </a>
+      <a
+        href="{{ url_for('hapus', id=mahasiswa.id) }}"
+        class="btn btn-danger"
+        onclick="return confirm('Apakah Anda yakin ingin menghapus data mahasiswa ini?')"
+      >
+        <i class="bi bi-trash-fill"></i> Hapus Data
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
